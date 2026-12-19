@@ -1,0 +1,11 @@
+{
+  "name": "load-vedio-url",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "postinstall": "node tools.js",
+    "start": "node server.js",
+    "test": "node test.js"
+  }
+}

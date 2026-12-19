@@ -1,0 +1,9 @@
+# Local Windows binaries installed by setup.ps1
+/.tools/
+/node_modules/
+/npm-debug.log*
+/yt-dlp.exe
+/deno.exe
+/ffmpeg.exe
+/ffprobe.exe
+/ffmpeg-*-essentials_build/

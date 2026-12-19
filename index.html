@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>คลิปด่วน | ดาวน์โหลดวิดีโอ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="คลิปด่วน หน้าแรก">
+      <span class="brand-mark"><i data-lucide="download"></i></span>
+      <span>คลิปด่วน</span>
+    </a>
+    <a class="help" href="#steps">วิธีใช้งาน <i data-lucide="circle-help"></i></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span>สำหรับวิดีโอสาธารณะ</p>
+      <h1 id="page-title">ดาวน์โหลดวิดีโอ<br><em>ด้วยลิงก์เดียว</em></h1>
+      <div class="networks" aria-label="แพลตฟอร์มที่รองรับ">
+        <span data-site="facebook"><i data-lucide="facebook"></i>Facebook</span>
+        <span data-site="instagram"><i data-lucide="instagram"></i>Instagram</span>
+        <span data-site="youtube"><i data-lucide="youtube"></i>YouTube Shorts</span>
+        <span data-site="tiktok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2h4c0 3 2 5 5 5v4a9 9 0 0 1-5-1.5V16a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3z"/></svg>TikTok</span>
+      </div>
+
+      <form class="download-form" id="downloadForm">
+        <label class="url-field" for="videoUrl">
+          <i data-lucide="link-2"></i>
+          <input id="videoUrl" aria-label="ลิงก์วิดีโอ" type="url" autocomplete="url" placeholder="วางลิงก์วิดีโอที่นี่" required>
+          <button class="paste-button" id="pasteButton" type="button" aria-label="วางลิงก์">
+            <i data-lucide="clipboard"></i>
+            <span>วางลิงก์</span>
+          </button>
+        </label>
+        <button class="download-button" type="submit">
+          <span>ตรวจสอบลิงก์</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <section id="details" hidden>
+        <img id="thumbnail" alt="" referrerpolicy="no-referrer" hidden>
+        <div class="description">
+          <strong id="clipTitle"></strong>
+          <div class="choices">
+            <select id="quality" aria-label="ความละเอียด"></select>
+            <button type="button" class="download-button" id="prepare">ดึงไฟล์ MP4</button>
+          </div>
+          <progress hidden id="progress" max="100" aria-label="ความคืบหน้า"></progress>
+        </div>
+      </section>
+    </section>
+
+    <section class="preview-section" id="previewSection" hidden aria-label="ตัวอย่างวิดีโอ">
+      <video id="videoPreview" controls playsinline></video>
+      <div class="preview-actions">
+        <div>
+          <p class="preview-label">ไฟล์วิดีโอพร้อมแล้ว</p>
+          <p class="preview-url" id="previewUrl"></p>
+        </div>
+        <a class="save-button" id="saveLink" href="#" download>
+          <i data-lucide="download"></i>
+          บันทึกไฟล์
+        </a>
+      </div>
+    </section>
+
+    <section class="steps" id="steps" aria-label="วิธีใช้งาน">
+      <article>
+        <span class="step-number">01</span>
+        <div class="step-icon"><i data-lucide="copy"></i></div>
+        <h2>คัดลอกลิงก์</h2>
+        <p>เปิดคลิปสาธารณะ กดแชร์ แล้วเลือกคัดลอกลิงก์</p>
+      </article>
+      <article>
+        <span class="step-number">02</span>
+        <div class="step-icon"><i data-lucide="scan-line"></i></div>
+        <h2>วางลิงก์</h2>
+        <p>กดตรวจสอบลิงก์ ระบบจะระบุแพลตฟอร์มและแสดงรายละเอียดคลิป</p>
+      </article>
+      <article>
+        <span class="step-number">03</span>
+        <div class="step-icon"><i data-lucide="circle-check-big"></i></div>
+        <h2>บันทึกลงเครื่อง</h2>
+        <p>เลือกความละเอียด ดึงไฟล์ MP4 แล้วกดบันทึกไฟล์ ขนาดสูงสุด 200 MB</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>ใช้เฉพาะลิงก์วิดีโอที่คุณมีสิทธิ์เข้าถึงและดาวน์โหลด</p>
+  </footer>
+
+  <script src="platform.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
